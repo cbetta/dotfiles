@@ -1,0 +1,11 @@
+# Atuin: history search on Ctrl-R. Local only until `atuin login` / `atuin register`.
+style = "compact"
+inline_height = 16
+show_help = false
+update_check = false
+# Ctrl-R searches all history; press Ctrl-R again to narrow to host, session or directory
+filter_mode = "global"
+search_mode = "fuzzy"
+# Enter puts the command on the line to edit; Tab too
+enter_accept = false
+secrets_filter = true

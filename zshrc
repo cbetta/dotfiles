@@ -25,6 +25,21 @@ bindkey '^[[B' history-search-forward
 
 setopt histignorespace
 
+# History file (zsh keeps none unless HISTFILE is set; macOS's /etc/zshrc sets it, Fedora's doesn't)
+HISTFILE=~/.zsh_history
+HISTSIZE=50000
+SAVEHIST=50000
+setopt extended_history inc_append_history hist_ignore_dups
+
+# Directory jumping: `z proj` goes to the best match, `zi` picks from a list
+command -v zoxide >/dev/null && eval "$(zoxide init zsh)"
+
+# Searchable history on Ctrl-R (config in ~/.config/atuin); Up keeps the prefix search above
+command -v atuin >/dev/null && eval "$(atuin init zsh --disable-up-arrow)"
+
+# Per-project environment from .envrc (run `direnv allow` once in each project)
+command -v direnv >/dev/null && eval "$(direnv hook zsh)"
+
 # Editor
 export EDITOR='nvim'
 

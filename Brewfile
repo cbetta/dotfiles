@@ -26,6 +26,9 @@ brew "mas"
 brew "starship"
 brew "zsh-autosuggestions"
 brew "zsh-syntax-highlighting"
+brew "zoxide"
+brew "atuin"
+brew "direnv"
 
 # Runtimes
 brew "nvm"
