@@ -1,0 +1,8 @@
+#!/bin/sh
+# Git's gpg.ssh.program on WSL (set in zshrc). Signing goes to 1Password on Windows;
+# verifying goes to the local ssh-keygen, as op-ssh-sign-wsl.exe can't read Linux paths
+# such as ~/.config/git/allowed_signers.
+case " $* " in
+  *" -Y sign "*) exec op-ssh-sign-wsl.exe "$@" ;;
+  *) exec ssh-keygen "$@" ;;
+esac
