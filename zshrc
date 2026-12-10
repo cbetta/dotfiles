@@ -119,10 +119,12 @@ claude-local() {
 if [[ -n $WSL_DISTRO_NAME ]]; then
   alias ssh='/mnt/c/Windows/System32/OpenSSH/ssh.exe'
   alias ssh-add='/mnt/c/Windows/System32/OpenSSH/ssh-add.exe'
-  export GIT_CONFIG_COUNT=3
+  export GIT_CONFIG_COUNT=4
   export GIT_CONFIG_KEY_0=gpg.ssh.program   GIT_CONFIG_VALUE_0="$HOME/personal/dotfiles/wsl/git-ssh-sign"
   export GIT_CONFIG_KEY_1=core.sshCommand   GIT_CONFIG_VALUE_1=/mnt/c/Windows/System32/OpenSSH/ssh.exe
-  export GIT_CONFIG_KEY_2=credential.helper GIT_CONFIG_VALUE_2='/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe'
+  # Credential helpers add up: an empty one clears gitconfig's osxkeychain first
+  export GIT_CONFIG_KEY_2=credential.helper GIT_CONFIG_VALUE_2=''
+  export GIT_CONFIG_KEY_3=credential.helper GIT_CONFIG_VALUE_3='/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe'
 fi
 
 # Anything only this Mac needs (work tools, installer PATH lines); not in the repo

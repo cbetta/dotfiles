@@ -1,4 +1,4 @@
 DOTFILES_DIRS="$HOME/personal/dotfiles"
-EXCLUDES="README.md install.sh install-wsl.sh rectangle.sh macos-lean.sh macos.sh wsl"
+EXCLUDES="README.md install.sh install-wsl.sh rectangle.sh macos-lean.sh macos.sh wsl windows"
 SYMLINK_DIRS=""
 
