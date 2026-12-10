@@ -1,9 +1,9 @@
 # tabs (prints to the terminal, so run it before anything else)
 [[ -t 1 ]] && tabs -2
 
-# Homebrew, in case zprofile didn't run (non-login shells); Apple silicon or Intel
+# Homebrew, in case zprofile didn't run (non-login shells); Apple silicon, Intel or Linux (WSL)
 if [[ -z $HOMEBREW_PREFIX ]]; then
-  for brew in /opt/homebrew/bin/brew /usr/local/bin/brew; do
+  for brew in /opt/homebrew/bin/brew /usr/local/bin/brew /home/linuxbrew/.linuxbrew/bin/brew; do
     [[ -x $brew ]] && eval "$($brew shellenv)" && break
   done
   unset brew
@@ -112,6 +112,18 @@ claude-local() {
   CLAUDE_CODE_DISABLE_NONESSENTIAL_TRAFFIC=1 \
   claude --model "$LOCAL_MODEL" --strict-mcp-config --mcp-config '{"mcpServers":{}}' "$@"
 }
+
+# WSL: 1Password on Windows provides SSH, commit signing and Git credentials.
+# Windows' own OpenSSH, by full path: Git for Windows' copies come first in PATH and can't reach 1Password.
+# Git config from the environment overrides gitconfig's macOS paths (see wsl/git-ssh-sign).
+if [[ -n $WSL_DISTRO_NAME ]]; then
+  alias ssh='/mnt/c/Windows/System32/OpenSSH/ssh.exe'
+  alias ssh-add='/mnt/c/Windows/System32/OpenSSH/ssh-add.exe'
+  export GIT_CONFIG_COUNT=3
+  export GIT_CONFIG_KEY_0=gpg.ssh.program   GIT_CONFIG_VALUE_0="$HOME/personal/dotfiles/wsl/git-ssh-sign"
+  export GIT_CONFIG_KEY_1=core.sshCommand   GIT_CONFIG_VALUE_1=/mnt/c/Windows/System32/OpenSSH/ssh.exe
+  export GIT_CONFIG_KEY_2=credential.helper GIT_CONFIG_VALUE_2='/mnt/c/Program\ Files/Git/mingw64/bin/git-credential-manager.exe'
+fi
 
 # Anything only this Mac needs (work tools, installer PATH lines); not in the repo
 [[ -f ~/.zshrc.local ]] && source ~/.zshrc.local
