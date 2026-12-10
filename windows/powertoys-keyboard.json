@@ -1,0 +1,187 @@
+{
+  "remapKeys": {
+    "inProcess": []
+  },
+  "remapKeysToText": {
+    "inProcess": []
+  },
+  "remapShortcuts": {
+    "appSpecific": [],
+    "global": [
+      {
+        "originalKeys": "91;65",
+        "exactMatch": false,
+        "newRemapKeys": "162;65"
+      },
+      {
+        "originalKeys": "91;66",
+        "exactMatch": false,
+        "newRemapKeys": "162;66"
+      },
+      {
+        "originalKeys": "91;67",
+        "exactMatch": false,
+        "newRemapKeys": "162;67"
+      },
+      {
+        "originalKeys": "91;68",
+        "exactMatch": false,
+        "newRemapKeys": "162;68"
+      },
+      {
+        "originalKeys": "91;70",
+        "exactMatch": false,
+        "newRemapKeys": "162;70"
+      },
+      {
+        "originalKeys": "91;73",
+        "exactMatch": false,
+        "newRemapKeys": "162;73"
+      },
+      {
+        "originalKeys": "91;75",
+        "exactMatch": false,
+        "newRemapKeys": "162;75"
+      },
+      {
+        "originalKeys": "91;78",
+        "exactMatch": false,
+        "newRemapKeys": "162;78"
+      },
+      {
+        "originalKeys": "91;79",
+        "exactMatch": false,
+        "newRemapKeys": "162;79"
+      },
+      {
+        "originalKeys": "91;80",
+        "exactMatch": false,
+        "newRemapKeys": "162;80"
+      },
+      {
+        "originalKeys": "91;82",
+        "exactMatch": false,
+        "newRemapKeys": "162;82"
+      },
+      {
+        "originalKeys": "91;83",
+        "exactMatch": false,
+        "newRemapKeys": "162;83"
+      },
+      {
+        "originalKeys": "91;84",
+        "exactMatch": false,
+        "newRemapKeys": "162;84"
+      },
+      {
+        "originalKeys": "91;86",
+        "exactMatch": false,
+        "newRemapKeys": "162;86"
+      },
+      {
+        "originalKeys": "91;87",
+        "exactMatch": false,
+        "newRemapKeys": "162;87"
+      },
+      {
+        "originalKeys": "91;88",
+        "exactMatch": false,
+        "newRemapKeys": "162;88"
+      },
+      {
+        "originalKeys": "91;90",
+        "exactMatch": false,
+        "newRemapKeys": "162;90"
+      },
+      {
+        "originalKeys": "91;188",
+        "exactMatch": false,
+        "newRemapKeys": "162;188"
+      },
+      {
+        "originalKeys": "91;160;84",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;84"
+      },
+      {
+        "originalKeys": "91;160;90",
+        "exactMatch": false,
+        "newRemapKeys": "162;89"
+      },
+      {
+        "originalKeys": "91;160;86",
+        "exactMatch": false,
+        "newRemapKeys": "91;86"
+      },
+      {
+        "originalKeys": "91;160;52",
+        "exactMatch": false,
+        "newRemapKeys": "91;160;83"
+      },
+      {
+        "originalKeys": "91;81",
+        "exactMatch": false,
+        "newRemapKeys": "164;115"
+      },
+      {
+        "originalKeys": "91;9",
+        "exactMatch": false,
+        "newRemapKeys": "164;9"
+      },
+      {
+        "originalKeys": "91;32",
+        "exactMatch": false,
+        "newRemapKeys": "91;164;32"
+      },
+      {
+        "originalKeys": "91;37",
+        "exactMatch": false,
+        "newRemapKeys": "36"
+      },
+      {
+        "originalKeys": "91;39",
+        "exactMatch": false,
+        "newRemapKeys": "35"
+      },
+      {
+        "originalKeys": "91;38",
+        "exactMatch": false,
+        "newRemapKeys": "162;36"
+      },
+      {
+        "originalKeys": "91;40",
+        "exactMatch": false,
+        "newRemapKeys": "162;35"
+      },
+      {
+        "originalKeys": "91;219",
+        "exactMatch": false,
+        "newRemapKeys": "164;37"
+      },
+      {
+        "originalKeys": "91;221",
+        "exactMatch": false,
+        "newRemapKeys": "164;39"
+      },
+      {
+        "originalKeys": "164;37",
+        "exactMatch": false,
+        "newRemapKeys": "162;37"
+      },
+      {
+        "originalKeys": "164;39",
+        "exactMatch": false,
+        "newRemapKeys": "162;39"
+      },
+      {
+        "originalKeys": "164;8",
+        "exactMatch": false,
+        "newRemapKeys": "162;8"
+      }
+    ]
+  },
+  "remapShortcutsToText": {
+    "appSpecific": [],
+    "global": []
+  }
+}

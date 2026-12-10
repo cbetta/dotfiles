@@ -21,16 +21,25 @@ Git commits as `cbetta@gr4vy.com` in repos under `~/code` and as `cristiano@bett
 
 Put anything only one Mac needs (work tools, PATH lines installers add) in `~/.zshrc.local`, which `zshrc` sources last. It isn't in the repo, as the repo is public.
 
-## WSL on Windows
+## Windows (and WSL)
 
-The same shell setup runs in Ubuntu on WSL, with the apps on the Windows side.
+On Windows (set up on a Boot Camp MacBook), the apps and a Mac-like setup live on the Windows side, and the same shell setup runs in Ubuntu on WSL.
 
-* On Windows, install the apps with winget: `winget install Microsoft.PowerToys Git.Git Microsoft.VisualStudioCode GitHub.cli AgileBits.1Password AgileBits.1Password.CLI DEVCOM.JetBrainsMonoNerdFont Docker.DockerDesktop`, then `wsl --install -d Ubuntu` and restart.
+* On Windows, clone this repo to `~\personal\dotfiles` (`winget install Git.Git` first) and run `powershell -ExecutionPolicy Bypass -File $HOME\personal\dotfiles\windows\install.ps1`. Restart when it says so and run it again. It:
+  * installs the apps with winget: PowerToys, Git, VS Code, PowerShell 7, the GitHub CLI, 1Password and its CLI, the Nerd Font and Docker Desktop;
+  * sets the fastest key repeat, shows file extensions, and turns off animations, transparency, web results in Start, and ads and suggestions;
+  * removes bundled apps (Xbox, News, Weather, Solitaire, Clipchamp, Skype…);
+  * sets up PowerToys with Mac shortcuts on the left ⌘ key, which Boot Camp makes the Windows key (`windows/powertoys-keyboard.json`): ⌘C/V/X/Z/A/S/T/W/F/R/N…, ⌘Q, ⌘Tab, ⌘Space for the Command Palette, ⌘⇧4 for a screenshot, ⌘←/→ for Home and End, and ⌥←/→ to jump words. Space in Explorer previews files, like Quick Look;
+  * writes `~/.gitconfig` to include `gitconfig` and `windows/gitconfig`, which point SSH at Windows' own OpenSSH and signing at 1Password's `op-ssh-sign.exe`, and use Git Credential Manager;
+  * sets Windows Terminal's font and makes Ubuntu its default profile;
+  * installs WSL with Ubuntu.
+* In 1Password: Settings → Developer → Use the SSH agent, Integrate with WSL, and Remember key approval until 1Password locks; Settings → Security → Unlock using Windows Hello.
+* In the Boot Camp Control Panel (system tray): tap to click and two-finger right-click.
 * In Ubuntu, clone this repo to `~/personal/dotfiles` and run `~/personal/dotfiles/install-wsl.sh`. It installs the Brewfile through Homebrew on Linux, without the casks and App Store apps; links the dotfiles; installs Node and Python; and makes zsh the login shell.
-* In 1Password on Windows: Settings → Developer → Use the SSH agent, and Integrate with WSL.
-* Set Windows Terminal's font to JetBrainsMono NFM and its default profile to Ubuntu.
 
 On WSL, `zshrc` points `ssh`, `ssh-add` and Git at Windows' own OpenSSH, which talks to 1Password's agent; Git for Windows' copies come first in `PATH` and can't. It also overrides `gitconfig`'s macOS paths through Git's environment config: commits are signed by `op-ssh-sign-wsl.exe` through `wsl/git-ssh-sign`, which leaves verifying to the local `ssh-keygen`, as the Windows signer can't read Linux paths such as `allowed_signers`; credentials go to Git Credential Manager from Git for Windows.
+
+Windows can't sign in with a FIDO security key outside a work-managed (Entra ID) machine, and Touch ID doesn't work under Boot Camp, so Windows Hello means a PIN.
 
 ## Smaller Macs (optional)
 

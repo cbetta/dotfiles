@@ -1,0 +1,13 @@
+# Windows overrides for ../gitconfig. ~/.gitconfig includes both (written by install.ps1).
+[core]
+	editor = code --wait
+	# Windows' own OpenSSH reaches 1Password's agent; Git for Windows' bundled ssh doesn't
+	sshCommand = C:/Windows/System32/OpenSSH/ssh.exe
+	autocrlf = input
+[credential]
+	# An empty helper clears osxkeychain from ../gitconfig
+	helper =
+	helper = manager
+[gpg "ssh"]
+	# 1Password's signer, on PATH through its app execution alias
+	program = op-ssh-sign.exe
