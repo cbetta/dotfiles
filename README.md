@@ -32,9 +32,17 @@ On Windows (set up on a Boot Camp MacBook), the apps and a Mac-like setup live o
   * sets up PowerToys with Mac shortcuts on the left ⌘ key, which Boot Camp makes the Windows key (`windows/powertoys-keyboard.json`): ⌘C/V/X/Z/A/S/T/W/F/R/N…, ⌘Q, ⌘Tab, ⌘Space for the Command Palette, ⌘⇧4 for a screenshot, ⌘←/→ for Home and End, and ⌥←/→ to jump words. Space in Explorer previews files, like Quick Look;
   * writes `~/.gitconfig` to include `gitconfig` and `windows/gitconfig`, which point SSH at Windows' own OpenSSH and signing at 1Password's `op-ssh-sign.exe`, and use Git Credential Manager;
   * sets Windows Terminal's font and makes Ubuntu its default profile;
+  * speeds things up:
+    * Docker Desktop and Edge no longer start at sign-in;
+    * Edge no longer preloads or keeps running in the background (Edge then says it's "managed by your organization");
+    * WSL is capped at 4 GB and hands unused memory back (`windows/wslconfig`);
+    * the power mode is Best performance when plugged in. Run the script while plugged in, as Windows only sets the mode for the current power source;
   * installs WSL with Ubuntu.
+* Optionally, add `-DefenderExclusions` to stop Defender's real-time scanning of `~\code`, `~\personal` and the WSL disks. Git, npm and builds get much faster, but files there aren't scanned for malware.
 * In 1Password: Settings → Developer → Use the SSH agent, Integrate with WSL, and Remember key approval until 1Password locks; Settings → Security → Unlock using Windows Hello.
-* In the Boot Camp Control Panel (system tray): tap to click and two-finger right-click.
+* On a T2 MacBook, install the latest Boot Camp update from Apple Software Update. From 6.1.15, the trackpad is a Windows Precision Touchpad, with natural scrolling, tap to click and three- and four-finger gestures in Settings → Touchpad. Before that update, set tap to click and two-finger right-click in the Boot Camp Control Panel.
+
+Windows Search stays in Classic mode (libraries and Start only); Everything (`winget install voidtools.Everything`) is quicker for finding files. Turbo Boost is left on: capping the processor at 99% in the power plan would quiet the fan at the cost of slower bursts.
 * In Ubuntu, clone this repo to `~/personal/dotfiles` and run `~/personal/dotfiles/install-wsl.sh`. It installs the Brewfile through Homebrew on Linux, without the casks and App Store apps; links the dotfiles; installs Node and Python; and makes zsh the login shell.
 
 On WSL, `zshrc` points `ssh`, `ssh-add` and Git at Windows' own OpenSSH, which talks to 1Password's agent; Git for Windows' copies come first in `PATH` and can't. It also overrides `gitconfig`'s macOS paths through Git's environment config: commits are signed by `op-ssh-sign-wsl.exe` through `wsl/git-ssh-sign`, which leaves verifying to the local `ssh-keygen`, as the Windows signer can't read Linux paths such as `allowed_signers`; credentials go to Git Credential Manager from Git for Windows.
