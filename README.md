@@ -29,7 +29,13 @@ On Windows (set up on a Boot Camp MacBook), the apps and a Mac-like setup live o
   * installs the apps with winget: PowerToys, Git, VS Code, PowerShell 7, the GitHub CLI, 1Password and its CLI, the Nerd Font and Docker Desktop;
   * sets the fastest key repeat, shows file extensions, and turns off animations, transparency, web results in Start, and ads and suggestions;
   * removes bundled apps (Xbox, News, Weather, Solitaire, Clipchamp, Skype…);
-  * sets up PowerToys with Mac shortcuts on the left ⌘ key, which Boot Camp makes the Windows key (`windows/powertoys-keyboard.json`): ⌘C/V/X/Z/A/S/T/W/F/R/N…, ⌘Q, ⌘Tab, ⌘Space for the Command Palette, ⌘⇧4 for a screenshot, ⌘←/→ for Home and End, and ⌥←/→ to jump words. Space in Explorer previews files, like Quick Look;
+  * switches the keyboard layout to United Kingdom (Apple), the only one. Windows starts on US (PC), which puts \` on § and gives \\ on the \`~ key next to left Shift;
+  * sets up PowerToys with Mac shortcuts on the left ⌘ key, which Boot Camp makes the Windows key (`windows/powertoys-keyboard.json`):
+    * ⌘C/V/X/Z/A/S/T/W/F/R/N…, ⌘Q, ⌘Tab, ⌘Space for the Command Palette, and ⌘⇧4 for a screenshot;
+    * ⌘←/→ for Home and End, ⌘↑/↓ for the top and bottom, and ⌥←/→ to jump words; add ⇧ to select;
+    * ⌘M and ⌘H minimise, and ⌘\` cycles through an app's windows (PowerToys' window cycling);
+    * in Windows Terminal, ⌘C/V/T/W/N/F use Terminal's Ctrl+⇧ versions, so Control+C still interrupts; ⌘⌫ deletes to the line start, and ⌘K clears;
+    * Space in Explorer previews files, like Quick Look;
   * writes `~/.gitconfig` to include `gitconfig` and `windows/gitconfig`, which point SSH at Windows' own OpenSSH and signing at 1Password's `op-ssh-sign.exe`, and use Git Credential Manager;
   * sets Windows Terminal's font and makes Ubuntu its default profile;
   * speeds things up:

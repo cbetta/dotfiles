@@ -26,6 +26,14 @@ if ($installed -notmatch 'Microsoft\.VisualStudioCode') {
     --override '/VERYSILENT /SUPPRESSMSGBOXES /NORESTART /MERGETASKS=!runcode,addcontextmenufiles,addcontextmenufolders,associatewithfiles,addtopath'
 }
 
+Write-Step 'Keyboard layout: United Kingdom (Apple), the only one'
+# Boot Camp installs Apple's layouts but Windows starts on US (PC), which puts ` and \ and § on the wrong keys of a
+# UK Mac keyboard. One layout only, so Alt+Shift (Option+Shift+arrows) never switches layouts.
+$langs = Get-WinUserLanguageList
+$langs[0].InputMethodTips.Clear(); $langs[0].InputMethodTips.Add('0409:A0000809')
+Set-WinUserLanguageList $langs -Force -WarningAction SilentlyContinue
+Set-WinDefaultInputMethodOverride -InputTip '0409:A0000809'
+
 Write-Step 'Keyboard, Explorer, animations, Start and ads'
 Add-Type -Namespace Dotfiles -Name SPI -MemberDefinition '[DllImport("user32.dll")] public static extern bool SystemParametersInfo(uint a, uint b, System.IntPtr c, uint d);'
 [void][Dotfiles.SPI]::SystemParametersInfo(0x0017, 0, [IntPtr]::Zero, 3)   # key repeat delay: shortest
@@ -57,7 +65,9 @@ foreach ($n in $remove) { Get-AppxPackage -Name $n | ForEach-Object { Remove-App
 Write-Step 'PowerToys: Cmd shortcuts, Command Palette, Peek'
 # Under Boot Camp, Cmd is the left Windows key. powertoys-keyboard.json remaps left-Cmd shortcuts to their Ctrl
 # versions (C, V, X, Z, A, S, T, W, F, R, N...), Cmd+Q to Alt+F4, Cmd+Tab to Alt+Tab, Cmd+Space to the Command
-# Palette, Cmd+Shift+4 to a region screenshot, Cmd+arrows to Home/End, and Option+arrows to word jumps.
+# Palette, Cmd+Shift+4 to a region screenshot, Cmd+arrows to Home/End, Option+arrows to word jumps, and the same
+# with Shift to select; Cmd+M and Cmd+H minimise. In Windows Terminal only, Cmd+C/V/T/W/N/F use Terminal's
+# Ctrl+Shift versions, so Ctrl+C still interrupts; Cmd+Backspace deletes to the line start and Cmd+K clears.
 $pt = Join-Path $env:LOCALAPPDATA 'Microsoft\PowerToys'
 $ptExe = Join-Path $env:LOCALAPPDATA 'PowerToys\PowerToys.exe'
 if (-not (Test-Path "$pt\settings.json")) { Start-Process $ptExe; Start-Sleep 15 }  # first run writes its settings
@@ -71,7 +81,13 @@ $s.enabled.'Shortcut Guide' = $false  # pops up whenever Cmd (Win) is held
 $s.enabled.FindMyMouse = $false       # double-Ctrl trigger
 $s.enabled.Peek = $true               # Space in Explorer, like Quick Look
 $s.enabled.CmdPal = $true
+$s.enabled.AltWindowCycle = $true     # Cmd+` switches between windows of the same app, set below
 Write-Utf8 "$pt\settings.json" ($s | ConvertTo-Json -Depth 10)
+# The ` key, next to left Shift on a UK Mac keyboard, is virtual key 220 under the United Kingdom (Apple) layout
+New-Item -ItemType Directory -Force "$pt\AltWindowCycle" | Out-Null
+Write-Utf8 "$pt\AltWindowCycle\settings.json" (@{ name = 'AltWindowCycle'; version = '1.0'; properties = @{
+  next_window_shortcut     = @{ win = $true; ctrl = $false; alt = $false; shift = $false; code = 220; key = '' }
+  previous_window_shortcut = @{ win = $true; ctrl = $false; alt = $false; shift = $true; code = 220; key = '' } } } | ConvertTo-Json -Depth 5)
 Start-Process $ptExe
 
 Write-Step 'Git: ~/.gitconfig includes ../gitconfig and windows/gitconfig'

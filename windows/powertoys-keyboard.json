@@ -6,7 +6,6 @@
     "inProcess": []
   },
   "remapShortcuts": {
-    "appSpecific": [],
     "global": [
       {
         "originalKeys": "91;65",
@@ -177,6 +176,101 @@
         "originalKeys": "164;8",
         "exactMatch": false,
         "newRemapKeys": "162;8"
+      },
+      {
+        "originalKeys": "91;160;37",
+        "exactMatch": false,
+        "newRemapKeys": "160;36"
+      },
+      {
+        "originalKeys": "91;160;39",
+        "exactMatch": false,
+        "newRemapKeys": "160;35"
+      },
+      {
+        "originalKeys": "91;160;38",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;36"
+      },
+      {
+        "originalKeys": "91;160;40",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;35"
+      },
+      {
+        "originalKeys": "164;160;37",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;37"
+      },
+      {
+        "originalKeys": "164;160;39",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;39"
+      },
+      {
+        "originalKeys": "164;46",
+        "exactMatch": false,
+        "newRemapKeys": "162;46"
+      },
+      {
+        "originalKeys": "91;77",
+        "exactMatch": false,
+        "newRemapKeys": "91;40"
+      },
+      {
+        "originalKeys": "91;72",
+        "exactMatch": false,
+        "newRemapKeys": "91;40"
+      }
+    ],
+    "appSpecific": [
+      {
+        "originalKeys": "91;67",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;67",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;86",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;86",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;84",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;84",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;87",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;87",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;78",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;78",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;70",
+        "exactMatch": false,
+        "newRemapKeys": "162;160;70",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;8",
+        "exactMatch": false,
+        "newRemapKeys": "162;85",
+        "targetApp": "windowsterminal.exe"
+      },
+      {
+        "originalKeys": "91;75",
+        "exactMatch": false,
+        "newRemapKeys": "162;76",
+        "targetApp": "windowsterminal.exe"
       }
     ]
   },
