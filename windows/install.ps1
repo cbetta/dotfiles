@@ -10,6 +10,8 @@ $repo = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object System.Text.UTF8Encoding($false)  # no BOM: PowerToys can't read JSON with one
 function Write-Utf8([string]$Path, [string]$Text) { [IO.File]::WriteAllText($Path, $Text, $utf8) }
 function Write-Step([string]$Text) { Write-Host "==> $Text" -ForegroundColor Cyan }
+# New-Item -Force on an existing registry key recreates it, wiping its values and subkeys, so only create missing keys
+function New-RegKey([string]$Path) { if (-not (Test-Path $Path)) { New-Item $Path -Force | Out-Null } }
 
 Write-Step 'Apps (winget)'
 $apps = 'Microsoft.PowerToys', 'Git.Git', 'Microsoft.PowerShell', 'GitHub.cli', 'AgileBits.1Password',
@@ -45,15 +47,23 @@ Set-ItemProperty $adv HideFileExt 0 -Type DWord               # show file extens
 Set-ItemProperty $adv TaskbarAnimations 0 -Type DWord
 Set-ItemProperty $adv Start_IrisRecommendations 0 -Type DWord # no tips and promotions in Start
 Set-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Themes\Personalize' EnableTransparency 0 -Type DWord
-New-Item 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' -Force | Out-Null
+New-RegKey 'HKCU:\Software\Policies\Microsoft\Windows\Explorer'
 Set-ItemProperty 'HKCU:\Software\Policies\Microsoft\Windows\Explorer' DisableSearchBoxSuggestions 1 -Type DWord  # no web results in Start
 $cdm = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\ContentDeliveryManager'
-New-Item $cdm -Force -ErrorAction SilentlyContinue | Out-Null
+New-RegKey $cdm
 foreach ($k in 'SilentInstalledAppsEnabled', 'SystemPaneSuggestionsEnabled', 'SoftLandingEnabled', 'RotatingLockScreenOverlayEnabled',
                'SubscribedContent-338387Enabled', 'SubscribedContent-338388Enabled', 'SubscribedContent-338389Enabled',
                'SubscribedContent-353694Enabled', 'SubscribedContent-353696Enabled', 'SubscribedContent-310093Enabled') {
   Set-ItemProperty $cdm $k 0 -Type DWord  # suggestions in Start, Settings and the lock screen; silent app installs
 }
+
+Write-Step 'Touchpad: right-click with two fingers only'
+# Precision Touchpads (after the Boot Camp update) also right-click on the lower-right corner by default. Off, as
+# on a Mac: two-finger click or tap right-clicks, any other click is a left click. May apply after signing out.
+$ptp = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\PrecisionTouchPad'
+New-RegKey $ptp
+Set-ItemProperty $ptp RightClickZoneEnabled 0 -Type DWord
+Set-ItemProperty $ptp TwoFingerTapEnabled 1 -Type DWord
 
 Write-Step 'Remove bundled apps'
 $remove = 'Microsoft.BingNews', 'Microsoft.BingWeather', 'Microsoft.BingSearch', 'Microsoft.MicrosoftSolitaireCollection',
@@ -113,7 +123,7 @@ if (Test-Path $wt) {
 Write-Step 'Speed: startup apps, Edge, WSL memory, power mode'
 # Docker Desktop (starts a VM) and Edge (Chrome is the browser) don't start at sign-in; 3 = disabled in Task Manager
 $sa = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
-New-Item $sa -Force -ErrorAction SilentlyContinue | Out-Null
+New-RegKey $sa
 $run = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue
 if ($run) {
   $run.PSObject.Properties.Name | Where-Object { $_ -match '^(Docker Desktop|MicrosoftEdgeAutoLaunch_)' } | ForEach-Object {
@@ -126,7 +136,7 @@ if (Test-Path $docker) {
   Write-Utf8 $docker ($j | ConvertTo-Json -Depth 20)
 }
 $edge = 'HKCU:\Software\Policies\Microsoft\Edge'
-New-Item $edge -Force | Out-Null
+New-RegKey $edge
 Set-ItemProperty $edge StartupBoostEnabled 0 -Type DWord    # no preloading at sign-in
 Set-ItemProperty $edge BackgroundModeEnabled 0 -Type DWord  # nothing left running after closing it
 # WSL (Ubuntu and Docker) capped at 4 GB, handing unused memory back; applies after `wsl --shutdown`
