@@ -1,0 +1,9 @@
+# Copied to ~/.wslconfig by install.ps1. WSL picks it up after `wsl --shutdown`.
+[wsl2]
+# Cap Ubuntu (and Docker) at 4 GB of a 16 GB machine; WSL's default is half of RAM
+memory=4GB
+swap=2GB
+
+[experimental]
+# Hand memory WSL no longer uses back to Windows
+autoMemoryReclaim=gradual

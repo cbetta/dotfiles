@@ -2,6 +2,9 @@
 # Run from this repo's clone in ~/personal/dotfiles on Windows; safe to re-run:
 #   powershell -ExecutionPolicy Bypass -File $HOME\personal\dotfiles\windows\install.ps1
 # Windows asks to approve admin prompts for some installers and for WSL.
+# -DefenderExclusions also stops Defender's real-time scanning of ~\code, ~\personal and the WSL disks
+# (faster Git, npm and builds, but files there aren't scanned for malware); it asks for admin.
+param([switch]$DefenderExclusions)
 $ErrorActionPreference = 'Stop'
 $repo = Split-Path $PSScriptRoot -Parent
 $utf8 = New-Object System.Text.UTF8Encoding($false)  # no BOM: PowerToys can't read JSON with one
@@ -91,6 +94,43 @@ if (Test-Path $wt) {
   Write-Utf8 $wt ($j | ConvertTo-Json -Depth 20)
 } else { Write-Host 'Open Windows Terminal once, then re-run this script to set its font and default profile.' }
 
+Write-Step 'Speed: startup apps, Edge, WSL memory, power mode'
+# Docker Desktop (starts a VM) and Edge (Chrome is the browser) don't start at sign-in; 3 = disabled in Task Manager
+$sa = 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Explorer\StartupApproved\Run'
+New-Item $sa -Force -ErrorAction SilentlyContinue | Out-Null
+$run = Get-ItemProperty 'HKCU:\Software\Microsoft\Windows\CurrentVersion\Run' -ErrorAction SilentlyContinue
+if ($run) {
+  $run.PSObject.Properties.Name | Where-Object { $_ -match '^(Docker Desktop|MicrosoftEdgeAutoLaunch_)' } | ForEach-Object {
+    Set-ItemProperty $sa $_ ([byte[]](3, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0)) -Type Binary; Write-Host "no autostart: $_"
+  }
+}
+$docker = "$env:APPDATA\Docker\settings-store.json"
+if (Test-Path $docker) {
+  $j = Get-Content $docker -Raw | ConvertFrom-Json; $j | Add-Member AutoStart $false -Force
+  Write-Utf8 $docker ($j | ConvertTo-Json -Depth 20)
+}
+$edge = 'HKCU:\Software\Policies\Microsoft\Edge'
+New-Item $edge -Force | Out-Null
+Set-ItemProperty $edge StartupBoostEnabled 0 -Type DWord    # no preloading at sign-in
+Set-ItemProperty $edge BackgroundModeEnabled 0 -Type DWord  # nothing left running after closing it
+# WSL (Ubuntu and Docker) capped at 4 GB, handing unused memory back; applies after `wsl --shutdown`
+Copy-Item "$PSScriptRoot\wslconfig" "$HOME\.wslconfig" -Force
+# Best performance power mode when plugged in. Windows only sets the mode for the current power source,
+# through the API the Settings app uses (the registry key is locked even for admins); battery stays Balanced.
+Add-Type -Namespace Dotfiles -Name Power -MemberDefinition '[DllImport("powrprof.dll")] public static extern uint PowerSetActiveOverlayScheme(System.Guid g);'
+$onAC = (Get-CimInstance -Namespace root/wmi BatteryStatus -ErrorAction SilentlyContinue | Select-Object -First 1).PowerOnline
+if ($onAC -ne $false) { [void][Dotfiles.Power]::PowerSetActiveOverlayScheme([Guid]'ded574b5-45a0-4f42-8737-46345c09c238'); Write-Host 'Best performance on AC' }
+else { Write-Host 'On battery: plug in and re-run to set Best performance for AC' }
+
+if ($DefenderExclusions) {
+  Write-Step 'Defender: skip ~\code, ~\personal and the WSL disks (admin)'
+  $paths = @("$HOME\code", "$HOME\personal") + @(Get-ChildItem "$env:LOCALAPPDATA\wsl", "$env:LOCALAPPDATA\Docker\wsl" -Recurse -Filter *.vhdx -ErrorAction SilentlyContinue | ForEach-Object FullName)
+  $cmd = 'Add-MpPreference -ExclusionPath ' + (($paths | ForEach-Object { "'$_'" }) -join ',')
+  $encoded = [Convert]::ToBase64String([Text.Encoding]::Unicode.GetBytes($cmd))
+  Start-Process powershell.exe -ArgumentList '-NoProfile', '-EncodedCommand', $encoded -Verb RunAs -Wait -WindowStyle Hidden
+  $paths | ForEach-Object { Write-Host "excluded $_" }
+}
+
 Write-Step 'WSL with Ubuntu'
 $env:WSL_UTF8 = 1
 if ((wsl -l -q 2>$null) -notcontains 'Ubuntu') {
@@ -105,7 +145,8 @@ Write-Host @'
 Done. By hand (see README):
   - 1Password: Settings > Developer > Use the SSH agent, Integrate with WSL, Remember key approval until 1Password locks;
     Settings > Security > Unlock using Windows Hello
-  - Boot Camp Control Panel: tap to click, two-finger right-click
+  - Apple Software Update: install the latest Boot Camp update (6.1.15+ makes the trackpad a Precision Touchpad)
+  - Boot Camp Control Panel: tap to click, two-finger right-click (only needed before that update)
   - Sign out and back in for the animation settings
   - Ubuntu: open it once to create your user, then clone this repo to ~/personal/dotfiles and run install-wsl.sh
 '@
